@@ -33,7 +33,7 @@ export default function ContactPage() {
             Let&apos;s Build{" "}
             <span className="text-gradient">Something Great.</span>
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted">
+          <p className="mt-6 text-lg leading-relaxed text-navy">
             Have an idea, a product to build, or a problem worth solving? Tell
             us about it. We&apos;ll get back to you with honest, practical next
             steps.
@@ -47,7 +47,7 @@ export default function ContactPage() {
                 <p className="text-sm font-semibold text-navy">Email us</p>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="text-sm text-muted transition-colors hover:text-blue"
+                  className="text-sm text-navy transition-colors hover:text-blue"
                 >
                   {siteConfig.email}
                 </a>
@@ -59,7 +59,7 @@ export default function ContactPage() {
               </span>
               <div>
                 <p className="text-sm font-semibold text-navy">Based in</p>
-                <p className="text-sm text-muted">{siteConfig.location}</p>
+                <p className="text-sm text-navy">{siteConfig.location}</p>
               </div>
             </div>
           </div>

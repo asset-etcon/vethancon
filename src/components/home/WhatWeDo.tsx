@@ -52,7 +52,7 @@ export default function WhatWeDo() {
                   <h3 className="relative mt-6 text-xl font-bold tracking-tight text-navy">
                     {card.title}
                   </h3>
-                  <p className="relative mt-3 text-sm leading-relaxed text-muted">
+                  <p className="relative mt-3 text-sm leading-relaxed text-navy">
                     {card.description}
                   </p>
                 </article>

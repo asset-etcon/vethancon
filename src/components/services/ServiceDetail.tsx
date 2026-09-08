@@ -35,7 +35,7 @@ export function ServiceDetail({ service, index }: { service: Service; index: num
           </Link>
         </div>
         <div>
-          <p className="text-base leading-relaxed text-muted sm:text-lg">
+          <p className="text-base leading-relaxed text-navy sm:text-lg">
             {service.description}
           </p>
           <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-navy">

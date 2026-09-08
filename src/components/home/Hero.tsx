@@ -21,7 +21,7 @@ function DashboardCard() {  return (
     >
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs font-medium text-muted">Revenue</p>
+          <p className="text-xs font-medium text-navy">Revenue</p>
           <p className="mt-0.5 text-2xl font-bold tabular-nums tracking-tight text-navy">
             ₦2,480,000
           </p>
@@ -48,7 +48,7 @@ function DashboardCard() {  return (
             <Wallet className="size-4" />
           </span>
           <div>
-            <p className="text-xs font-medium text-muted">Monthly subscription</p>
+            <p className="text-xs font-medium text-navy">Monthly subscription</p>
             <p className="text-sm font-semibold text-navy">Active plans</p>
           </div>
         </div>
@@ -127,7 +127,7 @@ function AnalyticsCard() {
           <TrendingUp className="size-3.5" />
           +18.2% up
         </span>
-        <span className="text-[10px] text-muted">vs last month</span>
+        <span className="text-[10px] text-navy">vs last month</span>
       </div>
     </motion.div>
   );
@@ -147,7 +147,7 @@ function JobCard() {
         </span>
         <div>
           <p className="text-sm font-semibold text-navy">Service request</p>
-          <p className="text-xs text-muted">Plumbing • Lagos</p>
+          <p className="text-xs text-navy">Plumbing • Lagos</p>
         </div>
         <span className="ml-auto flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
           <CheckCircle2 className="size-3" />
@@ -157,7 +157,7 @@ function JobCard() {
       <div className="mt-3 flex items-center gap-2 rounded-lg bg-secondary px-3 py-2">
         <Search className="size-3.5 text-blue" />
         <p className="text-xs text-slate-600">
-          David • 4.9 <span className="text-muted">rating</span> · 32 jobs
+          David • 4.9 <span className="text-navy">rating</span> · 32 jobs
         </p>
       </div>
     </motion.div>

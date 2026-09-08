@@ -62,7 +62,7 @@ export default function WhyVethanCon() {
                   <h3 className="mt-4 text-sm font-semibold leading-snug text-navy sm:text-base">
                     {reason.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed text-navy sm:text-sm">
                     {reason.description}
                   </p>
                 </article>

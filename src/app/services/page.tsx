@@ -36,7 +36,7 @@ export default function ServicesPage() {
               Technology Services Built Around{" "}
               <span className="text-gradient">Your Business.</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-navy">
               From first sketch to production infrastructure — we build, design,
               integrate and scale the technology your business runs on.
             </p>

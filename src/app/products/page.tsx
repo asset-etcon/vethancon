@@ -51,7 +51,7 @@ export default function ProductsPage() {
               Products Built for the{" "}
               <span className="text-gradient">Real World.</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-navy">
               Software we&apos;ve built to solve real problems — for consumers,
               businesses and the people that serve them.
             </p>
@@ -75,7 +75,7 @@ export default function ProductsPage() {
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
               We&apos;re Building What&apos;s Next.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-navy sm:text-lg">
               We&apos;re actively building new products across fintech and SaaS.
               This page grows as we ship.
             </p>
@@ -93,7 +93,7 @@ export default function ProductsPage() {
                       <h3 className="text-base font-semibold text-navy">
                         {note.title}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                      <p className="mt-1.5 text-sm leading-relaxed text-navy">
                         {note.description}
                       </p>
                     </div>

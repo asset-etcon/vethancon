@@ -16,7 +16,7 @@ export function ServiceCard({ service }: { service: Service }) {
         </span>
       </div>
       <h3 className="mt-6 text-lg font-semibold text-navy">{service.title}</h3>
-      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
+      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-navy">
         {service.shortDescription}
       </p>
       <Link

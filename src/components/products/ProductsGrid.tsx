@@ -66,7 +66,7 @@ export default function ProductsGrid() {
 
       {filteredProducts.length === 0 && (
         <div className="mt-10 rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center">
-          <p className="text-sm text-muted">
+          <p className="text-sm text-navy">
             No products in this category yet.
           </p>
         </div>

@@ -48,7 +48,7 @@ export function ProductCard({ product }: { product: Product }) {
         <h3 className="mt-2 text-xl font-bold tracking-tight text-navy">
           {product.name}
         </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-muted">
+        <p className="mt-2.5 text-sm leading-relaxed text-navy">
           {product.description}
         </p>
       </div>
