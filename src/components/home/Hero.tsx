@@ -191,12 +191,12 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.25 }}
           >
-            <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted sm:mt-6">
+            <p className="mt-1.5 max-w-xl text-lg leading-relaxed text-muted sm:mt-6">
               We build SaaS platforms, fintech applications and digital
               products that help businesses innovate, operate smarter and scale
               faster.
             </p>
-            <div className="mt-3 flex flex-col gap-3 sm:mt-8 sm:flex-row">
+            <div className="mt-2 flex flex-col gap-3 sm:mt-8 sm:flex-row">
               <Link
                 href="/products"
                 className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue to-cyan px-6 text-sm font-semibold text-white shadow-lg shadow-blue/25 transition-all hover:shadow-xl hover:shadow-cyan/30 hover:brightness-110"
