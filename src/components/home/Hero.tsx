@@ -191,7 +191,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.25 }}
           >
-            <p className="mt-1.5 max-w-xl text-lg leading-relaxed text-muted sm:mt-6">
+            <p className="mt-1.5 max-w-xl text-lg leading-relaxed text-navy sm:mt-6">
               We build SaaS platforms, fintech applications and digital
               products that help businesses innovate, operate smarter and scale
               faster.
