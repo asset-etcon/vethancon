@@ -113,12 +113,12 @@ export default function AboutPage() {
               className="absolute left-1/2 top-1/2 -z-10 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-blue/20 to-cyan/20 blur-3xl"
             />
             <Image
-              src="/vet.png"
+              src="/vett.jpg"
               alt="VethanCon Technologies — building technology with purpose"
-              width={1553}
-              height={1013}
+              width={4104}
+              height={2736}
               priority
-              className="h-auto w-full rounded-3xl border border-slate-200/60 object-contain shadow-[0_1px_2px_rgba(16,24,40,0.04),0_20px_48px_-20px_rgba(8,22,52,0.25)]"
+              className="h-auto w-full rounded-3xl border border-slate-200/60 object-cover shadow-[0_1px_2px_rgba(16,24,40,0.04),0_20px_48px_-20px_rgba(8,22,52,0.25)]"
             />
           </FadeInSection>
         </div>

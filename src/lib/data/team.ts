@@ -34,11 +34,12 @@ export const teamMembers: TeamMember[] = [
     name: "Steven Okpala",
     role: "Software / QA Engineer",
     initials: "SO",
-    image: "/team/Stephen Okpala.jfif",
+    image: "/team/Stephen Okpala.jpeg",
   },
   {
     name: "Victor Murana",
     role: "Product Designer",
     initials: "VM",
+    image: "/team/Victor Murana.jpeg",
   },
 ];
