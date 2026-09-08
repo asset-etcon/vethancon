@@ -24,12 +24,12 @@ export function Team() {
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
               The People Behind VethanCon Technologies.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-navy sm:text-lg">
               A focused team of builders, designers and problem solvers turning
               ideas into products.
             </p>
           </div>
-          <span className="hidden shrink-0 text-sm font-medium text-muted md:block">
+          <span className="hidden shrink-0 text-sm font-medium text-navy md:block">
             {String(teamMembers.length).padStart(2, "0")} members
           </span>
         </FadeInSection>

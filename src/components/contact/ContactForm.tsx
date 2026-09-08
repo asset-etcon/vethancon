@@ -95,7 +95,7 @@ export default function ContactForm() {
         <h2 className="mt-6 text-2xl font-bold tracking-tight text-navy">
           Message sent. Thank you.
         </h2>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
+        <p className="mt-3 max-w-md text-sm leading-relaxed text-navy">
           We&apos;ve received your project inquiry and will get back to you shortly.
           For a faster response, email us directly at{" "}
           <a
@@ -122,7 +122,7 @@ export default function ContactForm() {
       <h2 className="text-xl font-bold tracking-tight text-navy">
         Project Inquiry
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
+      <p className="mt-2 text-sm leading-relaxed text-navy">
         Tell us about your project and we&apos;ll get back to you within 1–2
         business days.
       </p>
@@ -259,7 +259,7 @@ export default function ContactForm() {
         </div>
       </form>
 
-      <div className="mt-8 flex flex-col gap-3 border-t border-slate-100 pt-6 text-sm text-muted sm:flex-row sm:items-center sm:gap-6">
+      <div className="mt-8 flex flex-col gap-3 border-t border-slate-100 pt-6 text-sm text-navy sm:flex-row sm:items-center sm:gap-6">
         <a
           href={`mailto:${siteConfig.email}`}
           className="flex items-center gap-2 transition-colors hover:text-blue"

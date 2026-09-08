@@ -100,7 +100,7 @@ export default function AboutPage() {
               Building Technology With{" "}
               <span className="text-gradient">Purpose.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy">
               VethanCon Technologies is a software company from Nigeria building
               SaaS applications, fintech technology and digital products for
               businesses and consumers across the world. We turn ideas into
@@ -135,7 +135,7 @@ export default function AboutPage() {
                 A Software and Product Company.
               </h2>
             </div>
-            <div className="space-y-5 text-base leading-relaxed text-muted">
+            <div className="space-y-5 text-base leading-relaxed text-navy">
               <p>
                 We&apos;re a software company — not a generic dev shop. VethanCon
                 builds its own products, develops fintech technology, and helps
@@ -215,7 +215,7 @@ export default function AboutPage() {
                     <h3 className="mt-5 text-base font-semibold text-navy">
                       {value.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                    <p className="mt-2 text-sm leading-relaxed text-navy">
                       {value.description}
                     </p>
                   </article>
@@ -249,7 +249,7 @@ export default function AboutPage() {
                       <h3 className="text-lg font-semibold text-navy">
                         {item.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted">
+                      <p className="mt-2 text-sm leading-relaxed text-navy">
                         {item.description}
                       </p>
                     </div>
