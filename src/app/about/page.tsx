@@ -90,7 +90,7 @@ export default function AboutPage() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_0%,rgba(18,196,206,0.08),transparent)]"
         />
-        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <FadeInSection className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue/20 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-blue backdrop-blur">
               <span className="size-1.5 rounded-full bg-cyan" />
