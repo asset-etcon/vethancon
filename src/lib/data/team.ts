@@ -13,6 +13,12 @@ export const teamMembers: TeamMember[] = [
     image: "/team/Osasogie Osazuwa.jpeg",
   },
   {
+    name: "Osaretin Osazuwa",
+    role: "Business Generalist Director",
+    initials: "OO",
+    image: "/team/Osaretin Osazuwa.jpeg",
+  },
+  {
     name: "Chinonso Chima",
     role: "Digital Products & Project Manager",
     initials: "CC",
