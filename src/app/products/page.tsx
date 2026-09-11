@@ -1,20 +1,45 @@
 import type { Metadata } from "next";
 import { Sparkles, Rocket } from "lucide-react";
 import { siteConfig } from "@/lib/data/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { productsPageSchema } from "@/lib/seo/structured-data";
 import { FadeInSection } from "@/components/ui/motion";
 import { CTASection } from "@/components/ui/CTASection";
 import ProductsGrid from "@/components/products/ProductsGrid";
 
+const ogImage = {
+  url: `${siteConfig.url}/opengraph-image`,
+  width: 1200,
+  height: 630,
+  alt: "Products built by VethanCon Technologies — SaaS, Fintech and digital products",
+};
+
 export const metadata: Metadata = {
-  title: "Products",
+  title: "Products | SaaS & Fintech Products",
   description:
-    "Explore products built by VethanCon Technologies — SaaS platforms, fintech applications and digital products for the real world.",
+    "Explore products built by VethanCon Technologies — Anywork365.ng, V-One1 and more. SaaS platforms, fintech applications and digital products for the real world.",
+  keywords: [
+    "SaaS products Nigeria",
+    "fintech products Nigeria",
+    "Anywork365",
+    "V-One1",
+    "software products Africa",
+    "VethanCon products",
+  ],
   alternates: { canonical: "/products" },
   openGraph: {
-    title: "Products | VethanCon Technologies",
+    title: "Products | SaaS & Fintech Products",
     description:
-      "Products built for the real world — SaaS, fintech and digital products from VethanCon Technologies.",
+      "Products built for the real world — Anywork365.ng, V-One1 and more from VethanCon Technologies.",
     url: `${siteConfig.url}/products`,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Products | SaaS & Fintech Products",
+    description:
+      "Software built to make a difference — SaaS, fintech and digital products from VethanCon.",
+    images: [ogImage],
   },
 };
 
@@ -36,6 +61,7 @@ const pipelineNotes = [
 export default function ProductsPage() {
   return (
     <>
+      <JsonLd data={productsPageSchema()} />
       <section className="relative overflow-hidden bg-gradient-to-b from-lightblue via-background to-background px-4 pt-32 pb-16 sm:px-6 lg:px-8 lg:pt-40">
         <div
           aria-hidden

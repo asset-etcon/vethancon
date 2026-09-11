@@ -1,26 +1,55 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/data/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { servicesPageSchema } from "@/lib/seo/structured-data";
 import { FadeInSection } from "@/components/ui/motion";
 import { CTASection } from "@/components/ui/CTASection";
 import { ServiceDetail } from "@/components/services/ServiceDetail";
 import { services } from "@/lib/data/services";
 
+const ogImage = {
+  url: `${siteConfig.url}/opengraph-image`,
+  width: 1200,
+  height: 630,
+  alt: "Technology services by VethanCon Technologies — software development, fintech, SaaS and more",
+};
+
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Services | Software Development & Technology Services",
   description:
-    "Software development and technology services by VethanCon Technologies — web and mobile apps, SaaS, fintech, UI/UX design, API integration, cloud and DevOps, and consulting.",
+    "Software development and technology services by VethanCon Technologies in Lagos, Nigeria — web and mobile apps, SaaS, fintech, UI/UX design, API integration, cloud & DevOps, and technology consulting.",
+  keywords: [
+    "software development Nigeria",
+    "web app development Lagos",
+    "mobile app development Nigeria",
+    "SaaS development Africa",
+    "fintech development",
+    "UI/UX design Nigeria",
+    "cloud DevOps services",
+    "API integration Nigeria",
+    "technology consulting Lagos",
+  ],
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "Services | VethanCon Technologies",
+    title: "Services | Software Development & Technology Services",
     description:
-      "Technology services built around your business — from idea to production.",
+      "Technology services built around your business — from idea to production. Web, mobile, SaaS, fintech, design, cloud and consulting.",
     url: `${siteConfig.url}/services`,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Services | Software Development & Technology Services",
+    description:
+      "From idea to production — software engineering services by VethanCon Technologies.",
+    images: [ogImage],
   },
 };
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={servicesPageSchema()} />
       <section className="relative overflow-hidden bg-gradient-to-b from-lightblue via-background to-background px-4 pt-32 pb-16 sm:px-6 lg:px-8 lg:pt-40">
         <div
           aria-hidden

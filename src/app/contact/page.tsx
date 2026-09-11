@@ -1,24 +1,50 @@
 import type { Metadata } from "next";
 import { Mail, MapPin } from "lucide-react";
 import { siteConfig } from "@/lib/data/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { contactPageSchema } from "@/lib/seo/structured-data";
 import { FadeInSection } from "@/components/ui/motion";
 import ContactForm from "@/components/contact/ContactForm";
 
+const ogImage = {
+  url: `${siteConfig.url}/opengraph-image`,
+  width: 1200,
+  height: 630,
+  alt: "Contact VethanCon Technologies — Let's Build Something Great",
+};
+
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact | Start a Software Project",
   description:
-    "Start a project with VethanCon Technologies. Tell us about your idea and we'll help you turn it into a digital product.",
+    "Contact VethanCon Technologies in Lagos, Nigeria to start a software project. Tell us about your SaaS, fintech, web or mobile app idea and we'll help you build it.",
+  keywords: [
+    "contact VethanCon",
+    "software development quote Nigeria",
+    "hire software developers Lagos",
+    "start software project Nigeria",
+    "fintech development enquiry",
+  ],
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact | VethanCon Technologies",
-    description: "Let's build something great together.",
+    title: "Contact | Start a Software Project",
+    description:
+      "Let's build something great together. Start a project with VethanCon Technologies.",
     url: `${siteConfig.url}/contact`,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact | Start a Software Project",
+    description: "Let's build something great together.",
+    images: [ogImage],
   },
 };
 
 export default function ContactPage() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-lightblue via-background to-background px-4 pt-32 pb-20 sm:px-6 lg:px-8 lg:pt-40">
+    <>
+      <JsonLd data={contactPageSchema()} />
+      <section className="relative overflow-hidden bg-gradient-to-b from-lightblue via-background to-background px-4 pt-32 pb-20 sm:px-6 lg:px-8 lg:pt-40">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_0%,rgba(18,196,206,0.08),transparent)]"
@@ -67,6 +93,7 @@ export default function ContactPage() {
 
         <ContactForm />
       </div>
-    </section>
+      </section>
+    </>
   );
 }

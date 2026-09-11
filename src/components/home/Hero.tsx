@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Briefcase,
@@ -12,7 +13,43 @@ import {
   BarChart3,
 } from "lucide-react";
 
-function DashboardCard() {  return (
+const nairaWhole = new Intl.NumberFormat("en-NG", {
+  style: "currency",
+  currency: "NGN",
+  maximumFractionDigits: 0,
+});
+
+const revenueBars = [38, 62, 45, 78, 58, 92, 70, 100, 82, 66, 88, 74];
+const analyticsBars = [28, 44, 36, 58, 40];
+
+function LiveNumber({
+  initial,
+  stepMin,
+  stepMax,
+  children,
+}: {
+  initial: number;
+  stepMin: number;
+  stepMax: number;
+  children: (value: number) => ReactNode;
+}) {
+  const reducedMotion = useReducedMotion() ?? false;
+  const [value, setValue] = useState(initial);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const id = setInterval(() => {
+      setValue((v) => v + Math.random() * (stepMax - stepMin) + stepMin);
+    }, 1000);
+    return () => clearInterval(id);
+  }, [reducedMotion, stepMin, stepMax]);
+
+  return <>{children(value)}</>;
+}
+
+function DashboardCard() {
+  const reducedMotion = useReducedMotion() ?? false;
+  return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
@@ -23,7 +60,9 @@ function DashboardCard() {  return (
         <div>
           <p className="text-xs font-medium text-navy">Revenue</p>
           <p className="mt-0.5 text-2xl font-bold tabular-nums tracking-tight text-navy">
-            ₦2,480,000
+            <LiveNumber initial={2480000} stepMin={4000} stepMax={22000}>
+              {(v) => nairaWhole.format(v)}
+            </LiveNumber>
           </p>
         </div>
         <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
@@ -32,15 +71,31 @@ function DashboardCard() {  return (
         </span>
       </div>
       <div className="mt-4 flex h-24 items-end gap-2" aria-hidden>
-        {[38, 62, 45, 78, 58, 92, 70, 100, 82, 66, 88, 74].map((h, i) => (
-          <motion.div
-            key={i}
-            initial={{ height: 0 }}
-            animate={{ height: `${h}%` }}
-            transition={{ duration: 0.8, delay: 0.9 + i * 0.06, ease: "easeOut" }}
-            className="flex-1 rounded-md bg-gradient-to-t from-blue/40 to-cyan/70"
-          />
-        ))}
+        {reducedMotion
+          ? revenueBars.map((h, i) => (
+              <div
+                key={i}
+                style={{ height: `${h}%` }}
+                className="flex-1 rounded-md bg-gradient-to-t from-blue/40 to-cyan/70"
+              />
+            ))
+          : revenueBars.map((h, i) => {
+              const low = Math.max(h - 14, 16);
+              return (
+                <motion.div
+                  key={i}
+                  animate={{ height: [`${h}%`, `${low}%`] }}
+                  transition={{
+                    duration: 1.5 + (i % 3) * 0.4,
+                    delay: (i % 4) * 0.12,
+                    repeat: Infinity,
+                    repeatType: "reverse",
+                    ease: "easeInOut",
+                  }}
+                  className="flex-1 rounded-md bg-gradient-to-t from-blue/40 to-cyan/70"
+                />
+              );
+            })}
       </div>
       <div className="mt-4 flex items-center justify-between rounded-xl bg-secondary px-4 py-3">
         <div className="flex items-center gap-2.5">
@@ -52,7 +107,11 @@ function DashboardCard() {  return (
             <p className="text-sm font-semibold text-navy">Active plans</p>
           </div>
         </div>
-        <span className="text-lg font-bold tabular-nums text-navy">14.2k</span>
+        <span className="text-lg font-bold tabular-nums text-navy">
+          <LiveNumber initial={14.2} stepMin={0.01} stepMax={0.05}>
+            {(v) => `${v.toFixed(1)}k`}
+          </LiveNumber>
+        </span>
       </div>
     </motion.div>
   );
@@ -82,7 +141,23 @@ function FintechCard() {
           Balance
         </p>
         <p className="text-2xl font-bold tabular-nums tracking-tight text-white">
-          ₦186,430<span className="text-slate-400">.50</span>
+          ₦
+          <LiveNumber initial={186430.5} stepMin={100} stepMax={1400}>
+            {(v) => {
+              const [int, dec] = v
+                .toLocaleString("en-NG", {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })
+                .split(".");
+              return (
+                <>
+                  {int}
+                  <span className="text-slate-400">.{dec}</span>
+                </>
+              );
+            }}
+          </LiveNumber>
         </p>
       </div>
       <div className="mt-4 grid grid-cols-3 gap-2">
@@ -97,13 +172,19 @@ function FintechCard() {
       </div>
       <div className="mt-4 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5">
         <span className="text-xs font-medium text-slate-300">This month</span>
-        <span className="text-lg font-bold tabular-nums text-cyan">+₦42k</span>
+        <span className="text-lg font-bold tabular-nums text-cyan">
+          +₦
+          <LiveNumber initial={42} stepMin={0.05} stepMax={0.3}>
+            {(v) => `${Math.round(v)}k`}
+          </LiveNumber>
+        </span>
       </div>
     </motion.div>
   );
 }
 
 function AnalyticsCard() {
+  const reducedMotion = useReducedMotion() ?? false;
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -116,11 +197,31 @@ function AnalyticsCard() {
         <BarChart3 className="size-4 text-cyan" />
       </div>
       <div className="mt-3 flex items-end justify-center gap-1.5" aria-hidden>
-        <span className="w-3 rounded-full bg-lightblue" style={{ height: 28 }} />
-        <span className="w-3 rounded-full bg-blue/30" style={{ height: 44 }} />
-        <span className="w-3 rounded-full bg-blue" style={{ height: 36 }} />
-        <span className="w-3 rounded-full bg-cyan" style={{ height: 58 }} />
-        <span className="w-3 rounded-full bg-blue/40" style={{ height: 40 }} />
+        {reducedMotion
+          ? analyticsBars.map((h, i) => (
+              <span
+                key={i}
+                className={`w-3 rounded-full ${analyticsBarColor(i)}`}
+                style={{ height: h }}
+              />
+            ))
+          : analyticsBars.map((h, i) => {
+              const low = Math.max(h - 8, 12);
+              return (
+                <motion.span
+                  key={i}
+                  animate={{ height: [h, low] }}
+                  transition={{
+                    duration: 1.1 + (i % 3) * 0.35,
+                    delay: (i % 4) * 0.12,
+                    repeat: Infinity,
+                    repeatType: "reverse",
+                    ease: "easeInOut",
+                  }}
+                  className={`w-3 rounded-full ${analyticsBarColor(i)}`}
+                />
+              );
+            })}
       </div>
       <div className="mt-3 flex items-center justify-between">
         <span className="flex items-center gap-1.5 text-xs text-emerald-600">
@@ -131,6 +232,11 @@ function AnalyticsCard() {
       </div>
     </motion.div>
   );
+}
+
+function analyticsBarColor(i: number) {
+  const colors = ["bg-lightblue", "bg-blue/30", "bg-blue", "bg-cyan", "bg-blue/40"];
+  return colors[i];
 }
 
 function JobCard() {

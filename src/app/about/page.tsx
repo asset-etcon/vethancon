@@ -11,20 +11,44 @@ import {
   Building2,
 } from "lucide-react";
 import { siteConfig } from "@/lib/data/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { aboutPageSchema } from "@/lib/seo/structured-data";
 import { FadeInSection, StaggerGroup, StaggerItem } from "@/components/ui/motion";
 import { CTASection } from "@/components/ui/CTASection";
 import { Team } from "@/components/about/Team";
 
+const ogImage = {
+  url: `${siteConfig.url}/opengraph-image`,
+  width: 1200,
+  height: 630,
+  alt: "About VethanCon Technologies — Building Technology With Purpose",
+};
+
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Us | Nigerian Software Company",
   description:
-    "Learn about VethanCon Technologies — a Nigerian software company building SaaS products, fintech applications, digital products and technology services.",
+    "Learn about VethanCon Technologies — a Nigerian software company in Lagos building SaaS products, fintech applications, digital products and technology services for businesses across Africa and the world.",
+  keywords: [
+    "software company Nigeria",
+    "Lagos software company",
+    "about VethanCon Technologies",
+    "product company Africa",
+    "African software company",
+  ],
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About VethanCon Technologies",
+    title: "About Us | Nigerian Software Company",
     description:
-      "Building technology with purpose — SaaS products, fintech applications and digital products for a global market.",
+      "Building technology with purpose — SaaS products, fintech applications and digital products for a global market. Based in Lagos, Nigeria.",
     url: `${siteConfig.url}/about`,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | Nigerian Software Company",
+    description:
+      "VethanCon Technologies — building technology with purpose from Lagos, Nigeria.",
+    images: [ogImage],
   },
 };
 
@@ -85,6 +109,7 @@ const approach = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={aboutPageSchema()} />
       <section className="relative overflow-hidden bg-gradient-to-b from-lightblue via-background to-background px-4 pt-32 pb-16 sm:px-6 lg:px-8 lg:pt-40">
         <div
           aria-hidden
