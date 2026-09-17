@@ -5,7 +5,7 @@ export const siteConfig = {
   description:
     "VethanCon Technologies builds SaaS products, fintech applications and digital solutions for businesses and consumers.",
   url: "https://vethancon.com",
-  email: "vethancon.tech@gmail.com",
+  email: "vethancon.tech@vcgl.ng",
   phone: "+234 704 194 3795",
   location: "Lagos, Nigeria",
   address: {

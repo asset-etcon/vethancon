@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { ArrowRight, CheckCircle2, Mail, MapPin } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -17,55 +16,24 @@ import {
 } from "@/components/ui/select";
 import { FadeInSection } from "@/components/ui/motion";
 import { siteConfig } from "@/lib/data/site";
-
-const projectTypes = [
-  "Web Application",
-  "Mobile Application",
-  "SaaS Product",
-  "Fintech",
-  "UI/UX Design",
-  "API / Integration",
-  "Technology Consulting",
-  "Other",
-] as const;
-
-const projectTypeSchema = z.union(
-  projectTypes.map((t) => z.literal(t)) as [z.ZodLiteral<(typeof projectTypes)[number]>, ...z.ZodLiteral<(typeof projectTypes)[number]>[]],
-  { error: "Please select a project type." }
-);
-
-const contactSchema = z.object({
-  fullName: z
-    .string()
-    .min(2, "Please enter your full name.")
-    .max(120, "Name is too long."),
-  company: z
-    .string()
-    .max(120, "Company name is too long.")
-    .optional()
-    .or(z.literal("")),
-  email: z.string().email("Please enter a valid email address."),
-  phone: z.string().optional().or(z.literal("")),
-  projectType: projectTypeSchema,
-  projectDescription: z
-    .string()
-    .min(10, "Please tell us a bit more about your project (at least 10 characters).")
-    .max(2000, "Project description is too long (max 2000 characters)."),
-});
-
-type ContactFormValues = z.infer<typeof contactSchema>;
+import {
+  contactSchema,
+  projectTypes,
+  type ContactFormValues,
+} from "@/lib/validations/contact";
 
 const defaultValues: ContactFormValues = {
   fullName: "",
   company: "",
   email: "",
   phone: "",
-  projectType: undefined as unknown as ContactFormValues["projectType"],
+  projectType: "" as unknown as ContactFormValues["projectType"],
   projectDescription: "",
 };
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -78,10 +46,26 @@ export default function ContactForm() {
     defaultValues,
   });
 
-  async function onSubmit() {
-    // Frontend-only submission for now.
-    // When an API/email service is ready, POST `values` to the backend here.
-    await new Promise((resolve) => setTimeout(resolve, 900));
+  async function onSubmit(values: ContactFormValues) {
+    setSubmitError(null);
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(values),
+    });
+
+    if (!response.ok) {
+      let message = "We couldn't send your message. Please try again.";
+      try {
+        const data = await response.json();
+        if (typeof data.error === "string") message = data.error;
+      } catch {
+        // keep default message
+      }
+      setSubmitError(message);
+      return;
+    }
+
     setSubmitted(true);
     reset(defaultValues);
   }
@@ -256,6 +240,11 @@ export default function ContactForm() {
             {isSubmitting ? "Sending…" : "Send Inquiry"}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </button>
+          {submitError && (
+            <p className="mt-3 text-sm text-red-600" role="alert">
+              {submitError}
+            </p>
+          )}
         </div>
       </form>
 
