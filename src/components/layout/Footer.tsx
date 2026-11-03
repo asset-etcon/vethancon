@@ -61,7 +61,7 @@ export default function Footer() {
   return (
     <footer className="bg-navy text-white">
       <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12">
           <div className="max-w-sm">
             <Image
               src="/VethanCon all white.png"
@@ -75,6 +75,16 @@ export default function Footer() {
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
               {siteConfig.location}
+            </p>
+            <Image
+              src="/vcgl wheel logo.png"
+              alt="VCGL wheel logo"
+              width={512}
+              height={512}
+              className="mt-5 size-28 animate-footer-logo-spin object-contain"
+            />
+            <p className="mt-3 text-xs leading-relaxed text-slate-400">
+              Vethancon Tech. a subsidary of VCGL.
             </p>
           </div>
 
