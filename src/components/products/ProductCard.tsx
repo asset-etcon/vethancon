@@ -5,10 +5,8 @@ import type { Product } from "@/lib/data/products";
 import { cn } from "cn";
 
 const statusStyles: Record<Product["status"], string> = {
-  Live: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  Beta: "bg-cyan-50 text-cyan-700 ring-cyan-200",
-  "In Development": "bg-amber-50 text-amber-700 ring-amber-200",
-  "Coming Soon": "bg-slate-100 text-slate-600 ring-slate-200",
+  "Coming Soon": "bg-amber-50 text-amber-700 ring-amber-200",
+  "Product overview": "bg-slate-100 text-slate-600 ring-slate-200",
 };
 
 export function ProductCard({ product }: { product: Product }) {
@@ -53,8 +51,9 @@ export function ProductCard({ product }: { product: Product }) {
         </p>
       </div>
 
-      <ul className="mt-6 space-y-2.5">
-        {product.features.map((feature) => (
+      <p className="mt-6 text-xs font-semibold text-blue">Planned capabilities</p>
+      <ul className="mt-3 space-y-2.5">
+        {product.features.slice(0, 4).map((feature) => (
           <li
             key={feature}
             className="flex items-center gap-2.5 text-sm font-medium text-slate-700"
@@ -71,9 +70,9 @@ export function ProductCard({ product }: { product: Product }) {
         <Link
           href={product.url}
           className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-blue transition-colors group-hover:text-cyan"
-          aria-label={`Learn more about ${product.name}`}
+          aria-label={`${product.status === "Coming Soon" ? "Coming soon:" : "Visit"} ${product.name}`}
         >
-          Learn more
+          {product.status === "Coming Soon" ? "Coming Soon" : "Visit website"}
           <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       )}

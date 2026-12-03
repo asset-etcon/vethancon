@@ -2,38 +2,16 @@ import { Layers, Wallet, MonitorSmartphone } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StaggerGroup, StaggerItem } from "@/components/ui/motion";
 
-const cards = [
-  {
-    icon: Layers,
-    title: "SaaS Products",
-    description:
-      "Scalable software products designed to solve specific business and consumer problems.",
-    accent: "from-blue to-cyan",
-  },
-  {
-    icon: Wallet,
-    title: "Fintech",
-    description:
-      "Digital financial solutions designed to simplify financial processes and create new possibilities.",
-    accent: "from-cyan to-blue",
-  },
-  {
-    icon: MonitorSmartphone,
-    title: "Digital Products",
-    description:
-      "Web and mobile applications built around your users, business objectives and growth.",
-    accent: "from-navy to-blue",
-  },
-];
+const cards = [{icon: Layers, title: "Enterprise Technology", description: "Modular enterprise software for business operations.", accent: "from-blue to-cyan"},{icon: Wallet, title: "Financial Technology", description: "Financing marketplaces connecting businesses and capital.", accent: "from-blue to-cyan"},{icon: MonitorSmartphone, title: "Digital Trust", description: "Product authentication, traceability and consumer protection.", accent: "from-blue to-cyan"},{icon: Layers, title: "Digital Marketplaces", description: "Connecting households and businesses with skilled professionals.", accent: "from-blue to-cyan"},{icon: Wallet, title: "Lifestyle Technology", description: "Discover places, events and shared experiences.", accent: "from-blue to-cyan"},{icon: MonitorSmartphone, title: "Public Safety Technology", description: "Connected communities and emergency communication.", accent: "from-blue to-cyan"},{icon: Layers, title: "Industrial Technology", description: "Industrial sourcing, equipment and technical services.", accent: "from-blue to-cyan"}];
 
 export default function WhatWeDo() {
   return (
     <section className="px-4 py-20 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          eyebrow="What we do"
-          title="We Build Technology Around Real Problems."
-          description="VethanCon is a software and product company. We build technology that businesses rely on, not just websites that look good."
+          eyebrow="Technology with purpose"
+          title="Connecting Possibilities. Transforming Lives."
+          description="Technology should do more than automate processes. It should create opportunities, solve complex problems, improve productivity, strengthen trust and transform how people and businesses interact with the world. Our solutions are designed in Africa, with global possibilities in mind."
         />
         <StaggerGroup className="mt-14 grid gap-6 md:grid-cols-3">
           {cards.map((card) => {

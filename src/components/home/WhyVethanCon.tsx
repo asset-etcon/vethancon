@@ -8,38 +8,7 @@ import {
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StaggerGroup, StaggerItem } from "@/components/ui/motion";
 
-const reasons = [
-  {
-    icon: Lightbulb,
-    title: "Product Mindset",
-    description:
-      "We think like a product company. Every decision is shaped by user value and business outcomes.",
-  },
-  {
-    icon: Building2,
-    title: "Scalable Architecture",
-    description:
-      "Systems designed to grow — from your first customer to your millionth.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Security First",
-    description:
-      "Security is built into the foundation of every product, not added as an afterthought.",
-  },
-  {
-    icon: Sparkles,
-    title: "Modern Technology",
-    description:
-      "We build with proven, modern technology stacks so your product stays fast and future-ready.",
-  },
-  {
-    icon: Handshake,
-    title: "Long-Term Partnership",
-    description:
-      "We stay engaged after launch — supporting, improving and scaling your product with you.",
-  },
-];
+const reasons = [{icon: Lightbulb, title: "Diversified ecosystem", description: "Industry-driven solutions connecting business, finance, trust and everyday life."},{icon: Building2, title: "African understanding", description: "African market understanding with a global outlook."},{icon: ShieldCheck, title: "Security by design", description: "Security and modular software as design principles."},{icon: Sparkles, title: "Customer-centric innovation", description: "Designing technology around real-world needs."},{icon: Handshake, title: "Sustainable innovation", description: "Creating meaningful value through collaboration and continuous improvement."}];
 
 export default function WhyVethanCon() {
   return (
@@ -47,8 +16,8 @@ export default function WhyVethanCon() {
       <div className="mx-auto max-w-7xl">
         <SectionHeader
           eyebrow="Why VethanCon"
-          title="A Technology Partner, Not Just a Vendor."
-          description="We work like an extension of your team — combining engineering excellence with honest product thinking."
+          title="Designed Around Purpose."
+          description="The principles guiding our product ecosystem and technology development."
         />
         <StaggerGroup className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-5">
           {reasons.map((reason) => {

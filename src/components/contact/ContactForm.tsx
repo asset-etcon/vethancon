@@ -31,7 +31,7 @@ const defaultValues: ContactFormValues = {
   projectDescription: "",
 };
 
-export default function ContactForm() {
+export default function ContactForm({ interest, enabled }: { interest?: string; enabled: boolean }) {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -43,16 +43,17 @@ export default function ContactForm() {
     formState: { errors, isSubmitting },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues,
+    defaultValues: { ...defaultValues, projectType: projectTypes.find(type => type === interest) ?? "General" },
   });
 
   async function onSubmit(values: ContactFormValues) {
     setSubmitError(null);
-    const response = await fetch("/api/contact", {
+    let response: Response;
+    try { response = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(values),
-    });
+    }); } catch { setSubmitError("We could not send your enquiry. Please try again."); return; }
 
     if (!response.ok) {
       let message = "We couldn't send your message. Please try again.";
@@ -70,6 +71,10 @@ export default function ContactForm() {
     reset(defaultValues);
   }
 
+  if (!enabled) {
+    return <FadeInSection className="rounded-3xl border border-slate-100 bg-white p-6 shadow-lg shadow-navy/5 sm:p-10"><h2 className="text-xl font-bold text-navy">Enquiries</h2><p className="mt-4 text-sm leading-relaxed text-navy">Online enquiries are currently unavailable. Please check back for confirmed contact channels.</p>{interest && projectTypes.some(type => type === interest) && <p className="mt-4 text-sm text-blue">Your interest: {interest}</p>}</FadeInSection>;
+  }
+
   if (submitted) {
     return (
       <FadeInSection className="flex h-full min-h-[28rem] flex-col items-center justify-center rounded-3xl border border-slate-100 bg-white p-10 text-center shadow-sm">
@@ -80,15 +85,14 @@ export default function ContactForm() {
           Message sent. Thank you.
         </h2>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-navy">
-          We&apos;ve received your project inquiry and will get back to you shortly.
-          For a faster response, email us directly at{" "}
+          We&apos;ve received your enquiry and will get back to you shortly.
+          {siteConfig.email && <>You can also email us at{" "}
           <a
             href={`mailto:${siteConfig.email}`}
             className="font-semibold text-blue hover:text-cyan"
           >
             {siteConfig.email}
-          </a>
-          .
+          </a>.</>}
         </p>
         <button
           type="button"
@@ -104,11 +108,10 @@ export default function ContactForm() {
   return (
     <FadeInSection className="rounded-3xl border border-slate-100 bg-white p-6 shadow-lg shadow-navy/5 sm:p-10">
       <h2 className="text-xl font-bold tracking-tight text-navy">
-        Project Inquiry
+        Enquiry
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-navy">
-        Tell us about your project and we&apos;ll get back to you within 1–2
-        business days.
+        Tell us about your product interest, partnership or general enquiry.
       </p>
 
       <form
@@ -182,7 +185,7 @@ export default function ContactForm() {
 
         <div className="space-y-2 sm:col-span-2">
           <Label htmlFor="projectType">
-            Project Type <span className="text-red-500">*</span>
+            Area of Interest <span className="text-red-500">*</span>
           </Label>
           <Controller
             control={control}
@@ -193,7 +196,7 @@ export default function ContactForm() {
                   id="projectType"
                   className="h-11 w-full px-3.5 text-sm"
                 >
-                  <SelectValue placeholder="Select a project type" />
+                  <SelectValue placeholder="Select an area of interest" />
                 </SelectTrigger>
                 <SelectContent>
                   {projectTypes.map((type) => (
@@ -214,11 +217,11 @@ export default function ContactForm() {
 
         <div className="space-y-2 sm:col-span-2">
           <Label htmlFor="projectDescription">
-            Project Description <span className="text-red-500">*</span>
+            Message <span className="text-red-500">*</span>
           </Label>
           <Textarea
             id="projectDescription"
-            placeholder="Tell us about your project, the problem you're solving and your goals."
+            placeholder="Tell us about your enquiry and how you would like to connect."
             rows={5}
             aria-invalid={!!errors.projectDescription}
             {...register("projectDescription")}
@@ -249,13 +252,13 @@ export default function ContactForm() {
       </form>
 
       <div className="mt-8 flex flex-col gap-3 border-t border-slate-100 pt-6 text-sm text-navy sm:flex-row sm:items-center sm:gap-6">
-        <a
+        {siteConfig.email && <a
           href={`mailto:${siteConfig.email}`}
           className="flex items-center gap-2 transition-colors hover:text-blue"
         >
           <Mail className="size-4 text-blue" />
           {siteConfig.email}
-        </a>
+        </a>}
         <span className="flex items-center gap-2">
           <MapPin className="size-4 text-blue" />
           {siteConfig.location}

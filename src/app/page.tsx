@@ -1,46 +1,41 @@
 import type { Metadata } from "next";
-import Hero from "@/components/home/Hero";
-import WhatWeDo from "@/components/home/WhatWeDo";
-import Products from "@/components/home/Products";
-import Services from "@/components/home/Services";
-import WhyVethanCon from "@/components/home/WhyVethanCon";
-import Process from "@/components/home/Process";
-import { CTASection } from "@/components/ui/CTASection";
+import Image from "next/image";
+import { Sriracha } from "next/font/google";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { HomeProductCard } from "@/components/home/HomeProductCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { homePageSchema } from "@/lib/seo/structured-data";
 import { siteConfig } from "@/lib/data/site";
-
-export const metadata: Metadata = {
-  title: {
-    absolute:
-      "VethanCon Technologies | Software Company Nigeria | SaaS, Fintech & App Development",
-  },
-  description:
-    "VethanCon Technologies is a Nigerian software company building SaaS products, fintech applications and digital products. Web & mobile app development, UI/UX design, API integration, cloud & DevOps in Lagos, Nigeria and across Africa.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "en_NG",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    title:
-      "VethanCon Technologies | Software Company Nigeria | SaaS, Fintech & App Development",
-    description:
-      "VethanCon Technologies builds SaaS products, fintech applications and digital solutions for businesses and consumers. Based in Lagos, Nigeria — serving Africa and the world.",
-  },
-};
-
+const sriracha = Sriracha({ weight: "400", subsets: ["latin"], display: "swap" });
+export const metadata: Metadata = { title: "VethanCon Technologies – Innovative Digital Solutions", description: siteConfig.description };
+const portfolio = [
+ ["V1 (V-on1) Business Suites", "v1", "Enterprise software", "A connected suite of business applications that helps teams manage people, customers, assets, sales and everyday operations."],
+ ["V-Inveztor", "v-inveztor", "Fintech", "A dynamic multi-instrument funding and financing marketplace connecting individuals, SMEs and businesses with financing and investment."],
+ ["OCHUKO", "ochuko", "Digital trust & product authentication", "A QR-code enabled product verification and anti-counterfeiting platform designed to protect consumers, brands and supply chains."],
+ ["Anywork365", "anyworks365", "On-demand services", "A digital services marketplace connecting households and businesses with artisans, skilled professionals and technical service providers."],
+ ["Faaji247", "faaji247", "Lifestyle & entertainment", "Your digital gateway to discovering entertainment, events, restaurants, nightlife, tourism and social experiences."],
+ ["Watchdog112", "watchdog112", "Public safety & emergency response", "A community safety network designed to support communication between communities and response partners."],
+ ["A-Matrix", "a-matrix", "Industrial technology & commerce", "A platform connecting people and businesses with skilled professionals and service providers."],
+];
+const sectors = [
+  { title: "Industrial & engineering", image: "/home-reference/industry.webp", alt: "Robotic equipment on an automotive manufacturing line" },
+  { title: "Business operations", image: "/industries/business-operations-team.webp", alt: "Business team discussing plans around a meeting table" },
+  { title: "Finance & investment", image: "/industries/finance-investment.webp", alt: "Financial market prices and investment data on a trading screen" },
+  { title: "People & professional services", image: "/industries/professional-services-team.webp", alt: "Two professionals reviewing work together on a laptop" },
+  { title: "Events & experiences", image: "/industries/events-experiences.webp", alt: "Audience enjoying a live concert under colourful stage lights" },
+];
+const principles = [["Useful by design", "Start with the problem. Build around the real workflow."], ["Connected thinking", "Create products that fit into a wider business and community ecosystem."], ["Room to evolve", "Keep improving as needs, industries and technology change."]];
+const insights = [["Company update", "Building A Portfolio Around Practical Problems", "An introduction to the thinking behind the VethanCon product ecosystem."], ["Product focus", "Digital Tools For More Connected Operations", "How focused software can help teams bring everyday workflows together."], ["Perspective", "Technology That Starts With The User", "Why useful experiences begin with understanding people and their context."]];
+function Action({ children, href, secondary = false }: { children: React.ReactNode; href: string; secondary?: boolean }) { return <Link className={`ref-button${secondary ? " ref-button-light" : ""}`} href={href}>{children}<ArrowUpRight aria-hidden="true" size={16} /></Link>; }
 export default function HomePage() {
-  return (
-    <>
-      <JsonLd data={homePageSchema()} />
-      <Hero />
-      <WhatWeDo />
-      <Products />
-      <Services />
-      <WhyVethanCon />
-      <Process />
-      <CTASection />
-    </>
-  );
+ return <div className="reference-home"><JsonLd data={homePageSchema()} />
+ <section className="ref-hero"><div className="ref-container ref-hero-grid"><div className="ref-hero-copy"><p className="ref-eyebrow">Technology with purpose</p><h1>Engineering Digital<br />Possibilities for a<br /><em className={sriracha.className}>Smarter WORLD.</em></h1><p className="ref-intro">We build intelligent software, innovative digital platforms and connected technology ecosystems that empower businesses, unlock economic opportunities and improve everyday life.</p><div className="ref-actions"><Action href="/products">Explore our products</Action><Action href="/products" secondary>Partner With Us</Action></div></div><div className="ref-hero-art"><Image className="ref-office" src="/home-reference/VethanCon.png" width={1254} height={1254} alt="A bright contemporary office with collaborative workspaces" priority /><div className="ref-code ref-hero-video"><video src="/vid.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="VethanCon introduction video" /></div><div className="ref-art-caption"><span>VethanCon Technologies</span><strong>Building solutions that<br />make a difference</strong></div></div></div></section>
+ <section className="ref-portfolio ref-container" id="portfolio"><p className="ref-eyebrow">A portfolio built around real needs</p><div className="ref-section-heading"><h2>One ecosystem.<br />Many ways to move<br />forward.</h2><p>Explore a growing portfolio of digital products, each designed around a different audience, challenge and opportunity.</p></div><div className="ref-product-grid">{portfolio.map(([name, slug, category, description]) => <HomeProductCard key={slug} name={name} slug={slug} category={category} description={description} />)}</div><div className="ref-portfolio-end"><Link className="ref-text-link" href="/products">Explore the full portfolio <ArrowUpRight size={16} aria-hidden="true" /></Link></div></section>
+ <section className="ref-about"><div className="ref-about-photo"><video src="/ved.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="About VethanCon" /></div><div className="ref-about-copy"><p className="ref-eyebrow">Who we are</p><h2>Technology is only<br />useful when it <em>moves<br />things forward.</em></h2><p>VethanCon Technologies Limited is the technology company within Vethan Concepts Group Limited. We develop and support digital products shaped around practical needs, from business operations and finance to industry, commerce and community experiences.</p><Action href="/about" secondary>Discover VethanCon</Action><div className="ref-stats"><div><strong>20</strong><span>Products in our portfolio</span></div><div><strong>01</strong><span>Connecting technology<br />company</span></div><div><strong>NG</strong><span>Built from Nigeria</span></div></div></div></section>
+ <section className="ref-industries"><div className="ref-container"><p className="ref-eyebrow">Where we work</p><div className="ref-section-heading"><h2>Technology across<br />the everyday economy.</h2><p>Different sectors have different pressures. Our portfolio is designed to meet a range of operational and human needs.</p></div><div className="ref-sector-grid">{sectors.map((sector, index) => <Link className={`ref-sector${index === 0 ? " ref-sector-tall" : ""}`} key={sector.title} href="/industries"><Image src={sector.image} alt={sector.alt} fill sizes="(max-width: 760px) 100vw, 33vw" /><h3>{sector.title}</h3></Link>)}</div></div></section>
+ <section className="ref-thinking"><div className="ref-container"><p className="ref-eyebrow">How we think</p><div className="ref-section-heading"><h2>Built around people.<br />Designed for what’s<br />next.</h2><p>We focus on useful technology, clear experiences and products that can evolve with the people and organisations using them.</p></div><div className="ref-thinking-grid"><div className="ref-principles">{principles.map(([title, text]) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}</div><div className="ref-thinking-visual"><Image src="/vett.jpg" alt="The Anyworks365 team at an industry exhibition" fill sizes="(max-width: 760px) 89vw, 45vw" className="object-cover" /></div></div></div></section>
+ <section className="ref-callout"><div className="ref-container"><h2>Good technology gets better when<br />the right people build it together.</h2><p>We welcome conversations with commercial partners, technology collaborators and organisations exploring shared opportunities.</p><Action href="/partnerships">Explore partnerships</Action></div></section>
+ <section className="ref-insights ref-container"><p className="ref-eyebrow">From the VethanCon desk</p><div className="ref-section-heading"><h2>Ideas, updates<br />&amp; perspectives.</h2><p>A place for product announcements, company updates and perspectives on technology in practice.</p></div><div className="ref-insight-grid">{insights.map(([category, title, description]) => <article key={title}><p className="ref-eyebrow">{category}</p><h3>{title}</h3><p>{description}</p><Link className="ref-text-link" href="/insights">Read more <ArrowUpRight size={15} aria-hidden="true" /></Link></article>)}</div></section>
+ <section className="ref-callout ref-final-callout"><div className="ref-container"><h2>Curious minds make better things.</h2><p>Interested in contributing to products with practical impact? Start a conversation with our team.</p><Action href="/contact">Talk to us</Action></div></section></div>;
 }

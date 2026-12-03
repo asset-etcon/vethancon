@@ -1,0 +1,3 @@
+import { faqs } from "@/lib/data/faqs";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+export default function FAQ(){return <section className="bg-white px-4 py-20 sm:px-6 lg:px-8"><div className="mx-auto max-w-7xl"><SectionHeader eyebrow="FAQ" title="Explore the possibilities." description="Learn more about our company and product ecosystem."/><div className="mx-auto mt-12 max-w-3xl space-y-3">{faqs.map(f=><details key={f.question} className="rounded-2xl border border-slate-200 bg-background p-6"><summary className="cursor-pointer font-semibold text-navy">{f.question}</summary><p className="mt-4 text-sm leading-relaxed text-navy">{f.answer}</p></details>)}</div></div></section>;}

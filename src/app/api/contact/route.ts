@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { contactSchema } from "@/lib/validations/contact";
-import { siteConfig } from "@/lib/data/site";
 
 function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -15,13 +14,13 @@ function getRecipients(): string[] {
     ?.split(",")
     .map((address) => address.trim())
     .filter(Boolean);
-  return configured && configured.length > 0 ? configured : [siteConfig.email];
+  return configured && configured.length > 0 ? configured : [];
 }
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  if (!resend) {
+  if (!resend || !process.env.CONTACT_RECIPIENTS || !process.env.CONTACT_FROM_EMAIL) {
     console.error("RESEND_API_KEY is not configured.");
     return NextResponse.json(
       { error: "The contact form is not configured yet. Please try again later." },
@@ -52,10 +51,10 @@ export async function POST(request: Request) {
     from: `${escapeHtml(fromName)} <${fromEmail}>`,
     to: getRecipients(),
     replyTo: email,
-    subject: `New project inquiry from ${fullName}`,
+    subject: `New enquiry from ${fullName}`,
     html: `
       <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#0f172a;">
-        <h2 style="margin:0 0 16px;color:#0f172a;">New Project Inquiry</h2>
+        <h2 style="margin:0 0 16px;color:#0f172a;">New Enquiry</h2>
         <table cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse;">
           <tr>
             <td style="font-weight:600;white-space:nowrap;vertical-align:top;">Name</td>
@@ -76,7 +75,7 @@ export async function POST(request: Request) {
               : ""
           }
           <tr>
-            <td style="font-weight:600;white-space:nowrap;vertical-align:top;">Project Type</td>
+            <td style="font-weight:600;white-space:nowrap;vertical-align:top;">Area of Interest</td>
             <td>${escapeHtml(projectType)}</td>
           </tr>
           <tr>

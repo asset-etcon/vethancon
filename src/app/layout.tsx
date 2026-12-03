@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./home.css";
+import "./site-pages.css";
 import { siteConfig } from "@/lib/data/site";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -9,7 +11,7 @@ const ogImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "VethanCon Technologies — Technology That Turns Ideas Into Products",
+  alt: "VethanCon Technologies — Innovating Technology. Connecting Possibilities. Transforming Lives",
 };
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -28,41 +30,24 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default:
-      "VethanCon Technologies | Software Company Nigeria | SaaS, Fintech & App Development",
+      "VethanCon Technologies – Innovative Digital Solutions",
     template: "%s | VethanCon Technologies",
   },
   description: siteConfig.description,
-  keywords: [
-    "software company Nigeria",
-    "SaaS development",
-    "fintech development",
-    "web application development",
-    "mobile app development",
-    "software development Lagos",
-    "app development company Nigeria",
-    "fintech company Nigeria",
-    "SaaS startup Africa",
-    "technology company Africa",
-    "UI/UX design",
-    "cloud DevOps",
-    "API integration",
-    "VethanCon Technologies",
-    "software developers Lagos Nigeria",
-  ],
   openGraph: {
     type: "website",
     locale: "en_NG",
     url: siteConfig.url,
     siteName: siteConfig.name,
     title:
-      "VethanCon Technologies | Software Company Nigeria | SaaS, Fintech & App Development",
+      "VethanCon Technologies – Innovative Digital Solutions",
     description: siteConfig.description,
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title:
-      "VethanCon Technologies | Software Company Nigeria | SaaS, Fintech & App Development",
+      "VethanCon Technologies – Innovative Digital Solutions",
     description: siteConfig.description,
     images: [ogImage],
   },
@@ -100,7 +85,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col overflow-x-hidden">
         <Navbar />
-        <main className="flex flex-1 flex-col">{children}</main>
+        <main className="site-main flex flex-1 flex-col">{children}</main>
         <Footer />
       </body>
     </html>

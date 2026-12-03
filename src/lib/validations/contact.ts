@@ -1,22 +1,13 @@
 import { z } from "zod";
 
-export const projectTypes = [
-  "Web Application",
-  "Mobile Application",
-  "SaaS Product",
-  "Fintech",
-  "UI/UX Design",
-  "API / Integration",
-  "Technology Consulting",
-  "Other",
-] as const;
+export const projectTypes = ["General", "V1 (V-on1) Business Suites", "V-Inveztor", "OCHUKO", "Anyworks365", "Faaji247", "Watchdog112", "a-matrix.ng", "Partnership", "Investment", "Innovation", "Careers", "Support"] as const;
 
 const projectTypeSchema = z.union(
   projectTypes.map((t) => z.literal(t)) as [
     z.ZodLiteral<(typeof projectTypes)[number]>,
     ...z.ZodLiteral<(typeof projectTypes)[number]>[],
   ],
-  { error: "Please select a project type." }
+  { error: "Please select a area of interest." }
 );
 
 export const contactSchema = z.object({
@@ -34,7 +25,7 @@ export const contactSchema = z.object({
   projectType: projectTypeSchema,
   projectDescription: z
     .string()
-    .min(10, "Please tell us a bit more about your project (at least 10 characters).")
+    .min(10, "Please tell us a bit more about your enquiry (at least 10 characters).")
     .max(2000, "Project description is too long (max 2000 characters)."),
 });
 

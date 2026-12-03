@@ -5,36 +5,7 @@ import { motion } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ProcessStep } from "@/components/ui/ProcessStep";
 
-const processSteps = [
-  {
-    number: "01",
-    title: "Discover",
-    icon: Search,
-    description:
-      "We dig into your problem space, users and goals to define exactly what to build — and why.",
-  },
-  {
-    number: "02",
-    title: "Design",
-    icon: PencilRuler,
-    description:
-      "We design the product experience — flows, interfaces and architecture that feel intuitive and scale well.",
-  },
-  {
-    number: "03",
-    title: "Build",
-    icon: Rocket,
-    description:
-      "Our engineers build with modern, secure technology — shipping in fast, reliable iterations.",
-  },
-  {
-    number: "04",
-    title: "Scale",
-    icon: TrendingUp,
-    description:
-      "We launch, measure and improve — then help your product scale beyond what you imagined.",
-  },
-];
+const processSteps = [{number: "01",icon: Search, title: "Applications", description: "Enterprise software, digital marketplaces and connected technology platforms."},{number: "02",icon: PencilRuler, title: "Engineering & APIs", description: "Software engineering and APIs connecting applications and services."},{number: "03",icon: Rocket, title: "Data & Intelligence", description: "Cloud and data, AI and analytics, and digital trust."},{number: "04",icon: TrendingUp, title: "Governance", description: "Security, privacy and governance across the proposed framework."}];
 
 export default function Process() {
   return (
@@ -45,9 +16,9 @@ export default function Process() {
       />
       <div className="relative mx-auto max-w-7xl">
         <SectionHeader
-          eyebrow="How we work"
-          title="From Idea to Impact."
-          description="A clear, proven process that takes your product from first conversation to living software."
+          eyebrow="Innovation"
+          title="Building the Next Generation of Digital Solutions."
+          description="Our proposed framework connects applications, engineering, intelligence and responsible governance."
         />
         <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {processSteps.map((step, i) => (

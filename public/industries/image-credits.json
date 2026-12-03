@@ -1,0 +1,26 @@
+{
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "images": [
+    {
+      "file": "business-operations-team.webp",
+      "source": "https://unsplash.com/photos/dfmsZyFVi_I",
+      "photographer": "UK Black Tech"
+    },
+    {
+      "file": "finance-investment.webp",
+      "photographer": "Daniel (format_)",
+      "source": "https://unsplash.com/photos/EuIqk6LpUU0"
+    },
+    {
+      "file": "professional-services-team.webp",
+      "photographer": "Christina @ wocintechchat.com",
+      "source": "https://unsplash.com/photos/mxOdUd1BQIM"
+    },
+    {
+      "file": "events-experiences.webp",
+      "photographer": "Ahmed Samy",
+      "source": "https://unsplash.com/photos/rdD1NdpC-fs"
+    }
+  ]
+}

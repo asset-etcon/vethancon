@@ -1,15 +1,15 @@
 export const siteConfig = {
   name: "VethanCon Technologies",
   legalName: "VethanCon Technologies Limited",
-  tagline: "Technology That Turns Ideas Into Products.",
+  tagline: "Innovating Technology. Connecting Possibilities. Transforming Lives.",
   description:
-    "VethanCon Technologies builds SaaS products, fintech applications and digital solutions for businesses and consumers.",
+    "VethanCon Technologies Limited develops innovative enterprise software, fintech platforms, digital marketplaces, product authentication, industrial technology, lifestyle and public safety solutions for Africa and beyond.",
   url: "https://vethancon.com",
-  email: "vethancon.tech@vcgl.ng",
-  phone: "+234 704 194 3795",
-  location: "Lagos, Nigeria",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  phone: "",
+  location: "Nigeria",
   address: {
-    street: "23 Osogbo Street. ogudu",
+    street: "",
     city: "Lagos",
     region: "Lagos State",
     country: "Nigeria",
@@ -19,7 +19,7 @@ export const siteConfig = {
     latitude: "6.5244",
     longitude: "3.3792",
   },
-  foundingDate: "2026",
+  foundingDate: "",
   localArea: [
     "Lagos",
     "Ikeja",

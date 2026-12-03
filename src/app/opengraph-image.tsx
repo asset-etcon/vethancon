@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const contentType = "image/png";
-export const alt = "VethanCon Technologies — Technology That Turns Ideas Into Products";
+export const alt = "VethanCon Technologies — Innovating Technology. Connecting Possibilities. Transforming Lives";
 export const size = { width: 1200, height: 630 };
 export const revalidate = 86400;
 
@@ -107,7 +107,7 @@ export default async function Image() {
               margin: "0",
             }}
           >
-            Technology That Turns{"\n"}Ideas Into Products.
+            Engineering Digital Possibilities{"\n"}for a Smarter World.
           </h1>
           <p
             style={{
@@ -119,7 +119,7 @@ export default async function Image() {
               lineHeight: "1.4",
             }}
           >
-            SaaS · Fintech · Digital Products · Software Development
+            Enterprise · Fintech · Digital Trust · Marketplaces
           </p>
         </div>
 
