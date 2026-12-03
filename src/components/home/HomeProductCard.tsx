@@ -22,13 +22,17 @@ const logos: Record<string, string | StaticImageData> = {
   faaji247: "/logos/faaji247.jpeg",
   watchdog112: "/logos/watchdog112.jpeg",
 };
+const brandWebsites: Record<string, string> = {
+  anyworks365: "https://anywork365.ng/",
+  "a-matrix": "https://a-matrix.ng",
+};
 export function HomeProductCard({ name, slug, category, description }: { name: string; slug: string; category: string; description: string }) {
   const identity = identities[slug as keyof typeof identities];
   const Icon = identity?.icon ?? Layers3;
   const logo = logos[slug];
   return (
     <article className={`ref-product ref-product-${identity?.tone ?? "enterprise"}`}>
-      <Link href={`/products/${slug}`} className="ref-product-link" aria-label={`Explore ${name}`}>
+      <Link href={brandWebsites[slug] ?? `/products/${slug}`} className="ref-product-link" aria-label={`Explore ${name}`}>
         <div className={`ref-product-visual${logo ? " ref-product-has-logo" : ""}`} aria-hidden="true">
           {logo ? <Image src={logo} alt="" width={400} height={220} className="ref-product-logo" sizes="(max-width: 560px) 80vw, 30vw" /> : <>
           <Icon className="ref-product-watermark" strokeWidth={.75} />
