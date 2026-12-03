@@ -13,10 +13,13 @@ const identities = {
 };
 
 const logos: Record<string, string> = {
-  v1: "/logos/v1.png",
+  v1: "/logos/v1.jpeg",
   "v-inveztor": "/logos/v-inveztor.jpeg",
   anyworks365: "/logos/anywork365.jpg",
   "a-matrix": "/logos/a-matrix.jpeg",
+  ochuko: "/logos/ochuko.jpeg",
+  faaji247: "/logos/faaji247.jpeg",
+  watchdog112: "/logos/watchdog112.jpeg",
 };
 export function HomeProductCard({ name, slug, category, description }: { name: string; slug: string; category: string; description: string }) {
   const identity = identities[slug as keyof typeof identities];
