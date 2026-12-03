@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -35,7 +35,7 @@ export default function Navbar() {
     <header className="reference-header">
       <nav aria-label="Main navigation">
         <Link href="/" aria-label="VethanCon home"><Image src="/VethanCon no background.png" alt="VethanCon" width={5009} height={1369} className="ref-logo" priority /></Link>
-        <ul className="ref-nav-links">{navLinks.filter(link => link.href !== "/contact").map(link => <li key={link.href}><Link href={link.href} aria-current={pathname === link.href ? "page" : undefined}>{link.label}{link.href === "/products" && <ChevronDown size={12} aria-hidden="true" />}</Link></li>)}</ul>
+        <ul className="ref-nav-links">{navLinks.filter(link => link.href !== "/contact").map(link => <li key={link.href}><Link href={link.href} aria-current={pathname === link.href ? "page" : undefined}>{link.label}</Link></li>)}</ul>
         <Link href="/contact" className="ref-button">Talk to our team <ArrowUpRight size={16} aria-hidden="true" /></Link>
         <button className="ref-menu-toggle" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="reference-mobile-menu" onClick={() => setMobileOpen(!mobileOpen)} onKeyDown={event => { if (event.key === "Escape") closeMobile(); }}>{mobileOpen ? <X /> : <Menu />}</button>
       </nav>

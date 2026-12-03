@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import v1Logo from "../../../public/logos/v1.jpeg";
 import { ArrowUpRight, Layers3, HandCoins, ShieldCheck, Wrench, Ticket, RadioTower, Factory } from "lucide-react";
 
 const identities = {
@@ -12,8 +13,8 @@ const identities = {
   "a-matrix": { icon: Factory, label: "A-Matrix", tone: "industry" },
 };
 
-const logos: Record<string, string> = {
-  v1: "/logos/v1.jpeg",
+const logos: Record<string, string | StaticImageData> = {
+  v1: v1Logo,
   "v-inveztor": "/logos/v-inveztor.jpeg",
   anyworks365: "/logos/anywork365.jpg",
   "a-matrix": "/logos/a-matrix.jpeg",
