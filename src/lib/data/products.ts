@@ -6,7 +6,7 @@ export interface Product {
 export const products: Product[] = [
   {
     "slug": "v1",
-    "name": "V1 (V-on1) Business Suites",
+    "name": "V1 Business Cloud",
     "tagline": "One Business. One Ecosystem. Infinite Possibilities.",
     "description": "A modular ecosystem of enterprise software applications designed to help organizations digitize, automate, monitor and optimize business operations.",
     "category": "Enterprise Technology",

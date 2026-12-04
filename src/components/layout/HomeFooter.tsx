@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/data/site";
 const groups = [
   { title: "Explore", links: [["About VethanCon", "/about"], ["Our products", "/products"], ["Industries", "/industries"], ["Innovation", "/innovation"]] },
   { title: "Connect", links: [["Partnerships", "/partnerships"], ["Insights & news", "/insights"], ["Careers", "/careers"], ["Contact us", "/contact"]] },
-  { title: "Our portfolio", links: [["V1 (V-on1) Business Suites", "/products/v1"], ["V-Inveztor", "/products/v-inveztor"], ["OCHUKO", "/products/ochuko"], ["Anywork365", "/products/anyworks365"], ["Faaji247", "/products/faaji247"]] },
+  { title: "Our portfolio", links: [["V1 Business Cloud", "/products/v1"], ["V-Inveztor", "/products/v-inveztor"], ["OCHUKO", "/products/ochuko"], ["Anywork365", "/products/anyworks365"], ["Faaji247", "/products/faaji247"]] },
 ];
 const social = [["LinkedIn", siteConfig.social.linkedin], ["Instagram", siteConfig.social.instagram], ["Facebook", siteConfig.social.facebook], ["Youtube", ""]];
 export default function HomeFooter() {

@@ -12,7 +12,7 @@ import {
 import { products } from "@/lib/data/products";
 
 const productSummaries = [
-  { slug: "v1", label: "V1 Business Suites", description: "Bring your business operations together.", image: "/Hero logo icon/v1icon.png" },
+  { slug: "v1", label: "V1 Business Cloud", description: "Bring your business operations together.", image: "/Hero logo icon/v1icon.png" },
   { slug: "v-inveztor", label: "V-Inveztor", description: "Connect business ambitions with financing.", icon: HandCoins, color: "text-amber-700" },
   { slug: "ochuko", label: "OCHUKO", description: "Product verification, traceability and trust.", icon: ScanLine, color: "text-emerald-700" },
   { slug: "anyworks365", label: "Anyworks365", description: "Connect with skilled people for everyday jobs.", image: "/Hero logo icon/anywork365icon.jpg" },

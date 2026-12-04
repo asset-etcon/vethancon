@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const projectTypes = ["General", "V1 (V-on1) Business Suites", "V-Inveztor", "OCHUKO", "Anyworks365", "Faaji247", "Watchdog112", "a-matrix.ng", "Partnership", "Investment", "Innovation", "Careers", "Support"] as const;
+export const projectTypes = ["General", "V1 Business Cloud", "V-Inveztor", "OCHUKO", "Anyworks365", "Faaji247", "Watchdog112", "a-matrix.ng", "Partnership", "Investment", "Innovation", "Careers", "Support"] as const;
 
 const projectTypeSchema = z.union(
   projectTypes.map((t) => z.literal(t)) as [
